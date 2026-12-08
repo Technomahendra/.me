@@ -1,0 +1,40 @@
+.experience:modal{box-sizing:border-box;position:fixed;inset:0;margin:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;border:0;border-radius:0;background:#060913;color:#f8fafc;font-family:Inter,system-ui,sans-serif;z-index:100;color-scheme:dark}
+.experience::backdrop{background:#060913}
+body:has(dialog.experience[open]){overflow:hidden}
+.experience canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.experience button{box-sizing:border-box;font:500 .8125rem/1.2 Inter,system-ui,sans-serif;letter-spacing:0;color:inherit;cursor:pointer}
+.experience button:focus-visible{outline:2px solid #00e5ff;outline-offset:4px}
+.exp-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.exp-hud button,.exp-dest{pointer-events:auto}
+.exp-top,.exp-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:clamp(1rem,3.5vw,3rem)}
+.exp-top{align-items:flex-start;background:linear-gradient(#050812c9,transparent)}
+.exp-bottom{align-items:flex-end;background:linear-gradient(transparent,#050812bd);flex-wrap:wrap}
+.exp-top h2{margin:0;font-size:clamp(1.1rem,2vw,1.7rem);font-weight:560;line-height:1.1;letter-spacing:-.05em}
+.exp-top .exp-author{font:500 .72rem/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#acd7e7;text-transform:uppercase}
+.exp-top .exp-context{display:flex;flex-direction:column;gap:.4rem}
+.exp-control,.exp-dest{border:1px solid #9be5ff57;background:#080d1bdf;backdrop-filter:blur(8px);border-radius:99px;padding:.65rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:39px}
+.exp-control:hover,.exp-dest:hover,.exp-dest:focus-visible{border-color:#00e5ff;background:#0d2030}
+.exp-control svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.exp-control[aria-pressed=true]{color:#00e5ff}
+.exp-controlset{display:flex;gap:.55rem;align-items:center}
+.exp-film-position{height:2px;background:#ffffff2b;position:absolute;bottom:0;left:0;right:0}
+.exp-film-position i{background:#00e5ff;height:100%;width:100%;display:block;transform-origin:left;transform:scaleX(0)}
+.exp-film-credit{position:absolute;left:clamp(1rem,6vw,8rem);bottom:22%;text-shadow:0 2px 35px #000b;opacity:0;pointer-events:none}
+.exp-film-credit strong{font-size:clamp(3.3rem,8vw,9rem);font-weight:570;letter-spacing:-.08em;line-height:1.04;display:block}
+.exp-film-credit span{font-size:clamp(.9rem,1.5vw,1.45rem);color:#ceeeff}
+.exp-character{position:absolute;transform:translate(-50%,-100%);pointer-events:none;display:block;z-index:1}
+.exp-walktext{max-width:28rem;font:450 .81rem/1.5 ui-monospace,monospace;color:#d1dfeb;margin:0}
+.exp-nearby{margin-top:.5rem;display:none}
+.exp-nearby.shown{display:inline-flex}
+.exp-waypoints{position:absolute;inset:0;pointer-events:none;z-index:1}
+.exp-dest{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;min-height:32px;padding:.4rem .64rem;font:500 .7rem/1.2 ui-monospace,monospace!important;letter-spacing:.035em!important;text-transform:uppercase;box-shadow:0 4px 14px #01061385}
+.exp-dest:before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:#00e5ff;box-shadow:0 0 7px #00e5ffb0}
+.exp-dest[data-index="1"]:before{background:#a4a4ff;box-shadow:0 0 7px #8a8aff}
+.exp-keys{display:none;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,36px);gap:3px;user-select:none;touch-action:none}
+.exp-keys button{border:1px solid #93c4d257;background:#030a19c7;border-radius:7px;font-size:1rem;touch-action:none;color:#e9faff}
+.exp-keys button.pressed{background:#006f85;color:#fff}
+.exp-keys button:first-child{grid-column:2}
+.exp-keys button:nth-child(2){grid-column:1}
+.exp-touch-copy{display:none}
+.experience button[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:680px){.exp-keys{display:grid}.exp-desk-copy{display:none}.exp-touch-copy{display:block}.exp-walktext{max-width:12rem;font-size:.75rem}.exp-bottom{gap:.5rem;flex-wrap:nowrap}.exp-dest{font-size:.66rem!important;padding:.3rem .45rem;min-height:29px}.exp-top,.exp-bottom{padding:max(.9rem,env(safe-area-inset-top)) max(.9rem,env(safe-area-inset-right)) max(.9rem,env(safe-area-inset-bottom)) max(.9rem,env(safe-area-inset-left))}}
