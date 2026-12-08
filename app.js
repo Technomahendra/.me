@@ -187,3 +187,4 @@ setupContact();
 setupMemory();
 setupCursor();
 setupMotion(motion);
+

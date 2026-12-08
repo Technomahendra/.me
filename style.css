@@ -203,3 +203,4 @@ dialog::backdrop{background:#02050de6;backdrop-filter:blur(8px)}
 #thought-orbit{position:absolute;z-index:-1;width:min(30vw,310px);height:100%;top:2%;right:12%;pointer-events:none}
 #experience-status{font-size:.8rem;color:var(--muted)}
 @media(max-width:620px){#thought-orbit{right:4%;width:45vw}}
+

@@ -58,7 +58,7 @@ const entries = [
   ['tools', ['toolkit','tools','skills','stack','python','sql','mcp','github','bigquery','technical','capabilities'],
     'My toolkit includes Python, SQL, GitHub, and MCP. I use Figma Sites, Supabase, and Google AI Studio for prototypes, alongside rubric design, preference ranking, and multimodal QA for evaluation.','See my toolkit','#toolkit'],
   ['resume', ['resume','cv','résumé'],
-    'My résumé is available as a PDF directly from this portfolio. You can download it from the About, hero, or Contact section.','Download résumé PDF','/assets/Mahendra-Pal-Resume.pdf'],
+    'My résumé is available as a PDF directly from this portfolio. You can download it from the About, hero, or Contact section.','Download résumé PDF','./assets/Mahendra-Pal-Resume.pdf'],
   ['projects', ['projects','portfolio','prototypes','built','build','products','product builder'],
     'My five featured projects are Airlock, Verified AI Roles, FocusFlow, Gemini AI Journal & Reflections, and Multi-Provider AI Adoption Analysis. I also link my analyst portfolio and Teaching Deck Assistant.','Explore selected work','#work',
     ['Airlock and Verified AI Roles are good places to see how I turn a problem into a working product.', 'Each featured project includes a case view and the supplied prototype or research chart.', 'Airlock and FocusFlow show how I approach pre-dispatch safety and recovery behavior.']],
@@ -105,7 +105,7 @@ export function setupMemory() {
     const context=document.createElement('small'),paragraph=document.createElement('p'),source=document.createElement('a');
     context.textContent=role+' perspective';paragraph.textContent=result.text;source.textContent=result.label+' →';
     source.href=result.href;source.className='small-action';
-    if(result.href==='/assets/Mahendra-Pal-Resume.pdf'){source.download='Mahendra-Pal-Resume.pdf';source.target='_blank';source.rel='noopener'}
+    if(result.href==='./assets/Mahendra-Pal-Resume.pdf'){source.download='Mahendra-Pal-Resume.pdf';source.target='_blank';source.rel='noopener'}
     if(result.href.startsWith('https:')){source.target='_blank';source.rel='noopener noreferrer'}
     answer.replaceChildren(context,paragraph,source);answer.hidden=false;
   }
@@ -123,3 +123,4 @@ export function setupMemory() {
   for(const p of pills)p.addEventListener('click',()=>select(p.dataset.role));
   select(role);
 }
+

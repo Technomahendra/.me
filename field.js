@@ -309,3 +309,4 @@ export function setupMotion(motion){
     if(!document.querySelector('dialog[open]')){hero.paint(time,ctx,w,h);projects.paint(time,ctx,w,h);cap.paint(time);drawOrbit(time)}
   },30);
 }
+
